@@ -1,7 +1,6 @@
-/* ishaanharish.me */
+/* ishaanharish.me. everything except the desk drawing is styled here. */
 
-/* EB Garamond, self-hosted. One variable file covers 400-800, so the bold
-   headings and the body text come from the same download. OFL licensed. */
+/* EB Garamond, self-hosted, OFL licensed. Each file covers weights 400-800. */
 @font-face {
   font-family: 'EB Garamond';
   src: url('fonts/eb-garamond.woff2') format('woff2');
@@ -10,19 +9,51 @@
   font-display: swap;
 }
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
-
-body {
-  padding: 0;
-  background: #fff;
-  color: #141414;
-  font: 1.15rem/1.65 'EB Garamond', Georgia, 'Times New Roman', Times, serif;
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('fonts/eb-garamond-italic.woff2') format('woff2');
+  font-weight: 400 800;
+  font-style: italic;
+  font-display: swap;
 }
 
-main { max-width: 44rem; margin: 3rem auto 6rem; padding: 0 1.5rem; }
+:root {
+  --ink:  #161616;
+  --soft: #6b6b6b;
+  --line: #b3b3b3;
 
-a { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
-a:hover { color: #000; }
+  /* three sizes. body is set on <body>. */
+  --small: 1.06rem;
+  --large: clamp(2rem, 5.4vw, 2.75rem);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  background: #fff;
+  color: var(--ink);
+  font: 1.3rem/1.55 'EB Garamond', Georgia, 'Times New Roman', Times, serif;
+  font-variant-numeric: oldstyle-nums;
+}
+
+main { max-width: 44rem; margin: 4.2rem auto 6rem; padding: 0 1.5rem; }
+
+p + p { margin-top: 1.1em; }
+
+small, .small { font-size: var(--small); color: var(--soft); }
+
+a {
+  color: inherit;
+  text-decoration: underline 1px var(--line);
+  text-underline-offset: 0.18em;
+  transition: text-decoration-color 0.15s;
+}
+
+a:hover { text-decoration-color: currentColor; }
+
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
 /* --- top nav ---------------------------------------------------------- */
 
@@ -30,195 +61,155 @@ a:hover { color: #000; }
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: clamp(1.4rem, 5vw, 3.4rem);
-  padding: 2.6rem 1.5rem 0;
-  font-size: 1rem;
+  gap: 0.3rem clamp(1rem, 4.6vw, 3.2rem);
+  padding: 2.4rem 1.5rem 0;
+  font-size: var(--small);
 }
 
-.topnav .here { color: #9e9e9e; }
+.topnav a { text-decoration-color: transparent; }
+.topnav a:hover { text-decoration-color: currentColor; }
+.topnav .here { color: var(--soft); }
+
+/* --- headings --------------------------------------------------------- */
+
+h1 {
+  font-size: var(--large);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+h1 + p { margin-top: 0.5rem; }
+
+h2 { font-size: inherit; font-weight: 600; line-height: 1.35; text-wrap: balance; }
+h2 small { font-weight: 400; margin-left: 0.35em; }
 
 /* --- home ------------------------------------------------------------- */
 
-blockquote p { font-style: italic; color: #3a3a3a; }
+.quote {
+  font-size: var(--large);
+  font-style: italic;
+  line-height: 1.18;
+  text-wrap: balance;
+}
 
-blockquote cite {
+.quote + cite {
   display: block;
-  margin-top: 0.45rem;
+  margin: 0.7rem 0 2.8rem;
+  font-size: var(--small);
   font-style: normal;
-  font-size: 0.9rem;
-  color: #8a8a8a;
+  color: var(--soft);
 }
 
-.hi        { margin-top: 1.9rem; }
-.roles     { margin-top: 1.15rem; }
-.desk-line { margin-top: 0.9rem; }
+/* --- lists of things -------------------------------------------------- */
 
-/* --- the card --------------------------------------------------------- */
+.entry { margin-top: 2.1rem; }
+.entry p { margin-top: 0.15rem; }
+.entry p + p { margin-top: 0.5rem; }
 
-.card {
-  margin-top: 3.2rem;
-  padding: 1.7rem;
-  border: 1px solid #e2e2e2;
-}
-
-.card h2 { font-size: 1.05rem; font-weight: 600; }
-
-.card .sub {
-  margin: 0.2rem 0 1.3rem;
-  font-size: 0.92rem;
-  color: #6a6a6a;
-}
-
-.field { margin-bottom: 0.85rem; }
-
-.field label {
-  display: block;
-  margin-bottom: 0.3rem;
-  font-size: 0.85rem;
-  color: #6a6a6a;
-}
-
-input, textarea {
-  width: 100%;
-  padding: 0.5rem 0.6rem;
-  font: inherit;
-  font-size: 0.95rem;
-  color: #141414;
-  background: #fff;
-  border: 1px solid #dcdcdc;
-}
-
-textarea { resize: vertical; min-height: 6rem; }
-input:focus, textarea:focus { outline: none; border-color: #999; }
-::placeholder { color: #b4b4b4; }
-
-button {
-  margin-top: 0.5rem;
-  padding: 0.58rem 1.2rem;
-  font: inherit;
-  font-size: 0.92rem;
-  color: #fff;
-  background: #141414;
-  border: none;
-  cursor: pointer;
-}
-
-button:hover { background: #000; }
-
-/* --- bottom ----------------------------------------------------------- */
-
-.outro { font-size: 0.95rem; color: #5a5a5a; }
-.outro + .outro { margin-top: 0.7rem; }
-.outro.croc { margin-top: 2.6rem; }
-
-/* shown only when the url ends in #sent, which is where the form returns to */
-.sent { display: none; }
-
-.sent:target {
-  display: block;
-  margin-bottom: 1.1rem;
-  padding: 0.6rem 0.8rem;
-  background: #f2f2f2;
-  font-size: 0.92rem;
-}
-
-/* --- sub-pages -------------------------------------------------------- */
-
-h1 { font-size: 1.35rem; font-weight: 600; margin-bottom: 1.8rem; }
-
-.entry { margin-bottom: 2.3rem; }
-.entry h2 { font-size: 1.02rem; font-weight: 600; }
-
-.entry .meta {
-  margin: 0.1rem 0 0.5rem;
-  font-size: 0.88rem;
-  color: #8a8a8a;
-}
-
-.entry p { font-size: 0.98rem; color: #3a3a3a; }
-.entry p + p { margin-top: 0.7rem; }
+.section { margin-top: 3.8rem; }
+.section ul { list-style: none; margin-top: 1rem; }
+.section li + li { margin-top: 0.5rem; }
 
 /* --- timeline --------------------------------------------------------- */
 
-.timeline { list-style: none; margin: 0 0 1.6rem; padding: 0; }
+.timeline { list-style: none; margin: 2.4rem 0 2rem; }
 
 .timeline li {
-  padding-left: 8.5rem;
-  text-indent: -8.5rem;
-  margin-bottom: 0.95rem;
+  display: grid;
+  grid-template-columns: 6.6rem 1fr;
+  margin-top: 1rem;
 }
 
-.when {
-  display: inline-block;
-  width: 8.5rem;
-  vertical-align: top;
-  text-indent: 0;   /* the li's hanging indent is inherited here otherwise */
-  color: #8a8a8a;
+.when { color: var(--soft); }
+
+/* --- fill-in-the-blank forms ------------------------------------------ */
+
+.blanks { margin-top: 4.4rem; }
+.blanks form { margin-top: 0.5rem; line-height: 2.05; }
+
+.blanks input,
+.blanks textarea {
+  max-width: 100%;
+  padding: 0 0.15em;
+  font: inherit;
+  line-height: 1.5;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  field-sizing: content;   /* the blank grows as you type, where supported */
 }
 
-.note { color: #7a7a7a; font-size: 0.95rem; }
+.blanks input { min-width: 8.5em; }
+.blanks .wide { min-width: 12em; }
 
-/* --- reading log ------------------------------------------------------ */
+.blanks textarea { display: block; width: 100%; min-height: 1.6em; resize: none; }
 
-.book { margin-bottom: 1.9rem; }
+/* browsers that can't grow the box get a taller one to start with */
+@supports not (field-sizing: content) {
+  .blanks textarea { min-height: 4.6em; }
+}
 
-.book .status { display: block; font-size: 0.82rem; color: #8a8a8a; }
-.book .title  { font-weight: 600; }
-.book .author { color: #3a3a3a; }
+.blanks input:focus,
+.blanks textarea:focus {
+  outline: none;
+  border-bottom-color: var(--ink);
+  box-shadow: 0 1px 0 var(--ink);
+}
 
-.book .why {
+.blanks ::placeholder { color: #767676; font-style: italic; opacity: 1; }
+
+.blanks button {
   display: block;
-  margin-top: 0.35rem;
-  font-size: 0.96rem;
-  font-style: italic;
-  color: #5c5c5c;
+  margin-top: 0.7rem;
+  padding: 0.3rem 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-decoration: underline 1px var(--line);
+  text-underline-offset: 0.18em;
 }
 
-/* --- the easter egg -------------------------------------------------- */
+.blanks button:hover { text-decoration-color: currentColor; }
+
+/* shown only when the url ends in #sent, which is where the forms return to */
+.sent { display: none; }
+.sent:target { display: block; margin-top: 0.4rem; font-style: italic; }
+
+/* --- the bottom of the home page -------------------------------------- */
+
+.last { margin-top: 4rem; }
+
+.np { width: 320px; max-width: 100%; margin-top: 2rem; border-radius: 12px; overflow: hidden; }
+.np iframe { display: block; border: 0; }
+
+/* the player only fits beside the text on wide screens */
+@media (min-width: 88rem) {
+  .np { position: fixed; right: 1.6rem; bottom: 1.6rem; margin: 0; }
+}
 
 .egg {
   display: inline-block;
-  margin-top: 3.5rem;
+  margin-top: 3rem;
   line-height: 0;
-  color: #141414;
-  opacity: 0.16;
-  text-decoration: none;
+  opacity: 0.18;
   transition: opacity 0.25s;
 }
 
-.egg:hover,
-.egg:focus-visible { opacity: 1; outline: none; }
+.egg:hover, .egg:focus-visible { opacity: 1; }
 
-/* --- now playing (a real Spotify embed) ------------------------------- */
-
-.np {
-  position: fixed;
-  right: 1.6rem;
-  bottom: 1.6rem;
-  z-index: 10;
-  width: 320px;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
-}
-
-.np iframe { display: block; border: 0; }
-
-/* The 44rem column and a fixed widget only coexist above ~1408px. Below
-   that the player joins the page flow instead of covering the text. */
-@media (max-width: 88rem) {
-  .np {
-    position: static;
-    width: auto;
-    margin: 2.8rem 0 0;
-    box-shadow: none;
-  }
-}
+/* --- phones ----------------------------------------------------------- */
 
 @media (max-width: 40rem) {
-  main { margin: 2.2rem 1.2rem 4rem; }
-  .topnav { padding: 2rem 1.2rem 0; }
-  .card { padding: 1.3rem; }
-  .when { display: block; width: auto; }
-  .timeline li { padding-left: 0; text-indent: 0; }
+  body { font-size: 1.22rem; }
+  main { margin: 2.8rem auto 4.5rem; padding: 0 1.25rem; }
+  .topnav { padding: 1.6rem 1rem 0; gap: 0.3rem 0.8rem; font-size: 1rem; }
+  .quote + cite { margin-bottom: 2.1rem; }
+  .blanks { margin-top: 3.4rem; }
+  .timeline li { grid-template-columns: 1fr; margin-top: 1.2rem; }
+  .when { font-size: var(--small); }
 }

@@ -4,8 +4,71 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>desk — Ishaan Harish</title>
+<meta name="description" content="my desk, more or less.">
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="stylesheet" href="assets/site.css">
+<style>
+  body { overflow-x: clip; }   /* things can hang off the edge without widening the page */
+
+  .desk {
+    position: relative;
+    width: min(62rem, 100vw - 2.5rem);
+    margin: 2rem calc(50% - min(31rem, 50vw - 1.25rem)) 0;
+    aspect-ratio: 1000 / 620;
+    background: #e6cfa6 url(images/desk/wood.svg) center / cover;
+    border-radius: 4px;
+  }
+
+  .thing {
+    position: absolute;
+    display: block;
+    padding: 0;
+    background: none;
+    border: 0;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
+    transition: translate 0.15s;
+  }
+
+  .thing img { display: block; width: 100%; pointer-events: none; }
+  .thing:hover, .thing:focus-visible { translate: 0 -4px; }
+  .thing.held { cursor: grabbing; translate: 0 -8px; }
+
+  #cube img { transition: rotate 0.35s; }
+
+  .note { margin-top: 1.1rem; min-height: 3.1em; text-align: center; text-wrap: balance; }
+
+  /* where everything lives. to swap a drawing for a photo, change its img src below. */
+  #nations  { left: 4%;    top: 6%;    width: 18%;   rotate: -6deg; }
+  #naval    { left: 17.5%; top: 19%;   width: 16.5%; rotate: 6deg; }
+  #ipad     { left: 37.5%; top: 8%;    width: 29%;   rotate: -3deg; }
+  #cube     { left: 74%;   top: 8.5%;  width: 10.5%; rotate: 14deg; }
+  #smallpad { left: 86%;   top: 25%;   width: 11%;   rotate: 9deg; }
+  #journal  { left: 7%;    top: 57%;   width: 15.5%; rotate: -11deg; }
+  #gum      { left: 32%;   top: 73%;   width: 17%;   rotate: -7deg; }
+  #pad      { left: 53.5%; top: 50%;   width: 18.5%; rotate: 4deg; }
+  #ackroyd  { left: 76%;   top: 54%;   width: 15.5%; rotate: -8deg; }
+
+  @media (max-width: 40rem) {
+    .desk { aspect-ratio: 1000 / 1230; }
+    #nations  { left: 3%;  top: 2.5%; width: 29%; }
+    #naval    { left: 20%; top: 15%; width: 26%; }
+    #ipad     { left: 48%; top: 4%;  width: 48%; }
+    #cube     { left: 50%; top: 37%; width: 19%; }
+    #smallpad { left: 76%; top: 35%; width: 19.5%; }
+    #journal  { left: 4%;  top: 48%; width: 25.5%; }
+    #gum      { left: 6%;  top: 83%; width: 28%; }
+    #pad      { left: 35%; top: 56%; width: 32%; }
+    #ackroyd  { left: 70%; top: 62%; width: 26%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .thing, #cube img { transition: none; }
+  }
+</style>
 </head>
 <body>
 
@@ -14,15 +77,106 @@
   <a href="reading.html">reading log</a>
   <a href="projects.html">projects</a>
   <a href="timeline.html">timeline</a>
+  <a href="eventually.html">eventually</a>
 </nav>
 
 <main>
 
   <h1>my desk</h1>
+  <p>more or less. move things around if you want, it all goes back when you refresh</p>
 
-  <p>still setting this one up.</p>
+  <div class="desk">
+    <a class="thing" id="nations" href="reading.html" target="_blank" rel="noopener" data-goes="the reading log"
+       aria-label="why nations fail. haven't found out yet"><img src="images/desk/nations.svg" alt=""></a>
+
+    <a class="thing" id="naval" href="reading.html" target="_blank" rel="noopener" data-goes="the reading log"
+       aria-label="the almanack of naval ravikant. good for opening at random"><img src="images/desk/naval.svg" alt=""></a>
+
+    <a class="thing" id="ipad" href="projects.html" target="_blank" rel="noopener" data-goes="projects"
+       aria-label="ipad. simulating a few futures, one of them looks alright"><img src="images/desk/ipad.svg" alt=""></a>
+
+    <button class="thing" id="cube" type="button"
+       aria-label="rubik's cube. it turns if you click it, solving it is on you"><img src="images/desk/cube.svg" alt=""></button>
+
+    <button class="thing" id="smallpad" type="button"
+       aria-label="other notepad. i'm losing to myself"><img src="images/desk/smallpad.svg" alt=""></button>
+
+    <a class="thing" id="journal" href="https://ishaanharish.substack.com" target="_blank" rel="noopener" data-goes="substack"
+       aria-label="journal. the readable parts end up online"><img src="images/desk/journal.svg" alt=""></a>
+
+    <button class="thing" id="gum" type="button"
+       aria-label="neuro gum. load-bearing"><img src="images/desk/gum.svg" alt=""></button>
+
+    <a class="thing" id="pad" href="research.html" target="_blank" rel="noopener" data-goes="research"
+       aria-label="notepad. it's research, if anyone asks"><img src="images/desk/pad.svg" alt=""></a>
+
+    <a class="thing" id="ackroyd" href="reading.html" target="_blank" rel="noopener" data-goes="the reading log"
+       aria-label="the murder of roger ackroyd. do not tell me who did it"><img src="images/desk/ackroyd.svg" alt=""></a>
+  </div>
+
+  <p class="note">point at something</p>
 
 </main>
+
+<script>
+  const desk = document.querySelector('.desk'), note = document.querySelector('.note');
+  let layer = 1, turns = 0;
+
+  for (const thing of desk.querySelectorAll('.thing')) {
+    let start = null, moved = false;
+
+    const describe = () => {
+      note.textContent = thing.getAttribute('aria-label');
+      if (thing.dataset.goes) {
+        const small = document.createElement('small');
+        small.textContent = ` (click for ${thing.dataset.goes})`;
+        note.append(small);
+      }
+    };
+    thing.addEventListener('pointerenter', describe);
+    thing.addEventListener('focus', describe);
+
+    // followed on the window, so a quick flick can't outrun the thing being moved
+    const move = e => {
+      const dx = e.clientX - start.x, dy = e.clientY - start.y;
+      if (!moved && Math.hypot(dx, dy) < 5) return;
+      moved = true;
+      thing.classList.add('held');
+      // half of a thing can hang off the edge, like on a real desk
+      const w = thing.offsetWidth / 2, h = thing.offsetHeight / 2;
+      const left = Math.min(desk.clientWidth - w, Math.max(-w, start.left + dx));
+      const down = Math.min(desk.clientHeight - h, Math.max(-h, start.top + dy));
+      thing.style.left = 100 * left / desk.clientWidth + '%';
+      thing.style.top = 100 * down / desk.clientHeight + '%';
+    };
+
+    const drop = () => {
+      thing.classList.remove('held');
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', drop);
+      window.removeEventListener('pointercancel', drop);
+    };
+
+    thing.addEventListener('pointerdown', e => {
+      if (e.button) return;
+      moved = false;
+      start = { x: e.clientX, y: e.clientY, left: thing.offsetLeft, top: thing.offsetTop };
+      thing.style.zIndex = ++layer;
+      describe();
+      window.addEventListener('pointermove', move);
+      window.addEventListener('pointerup', drop);
+      window.addEventListener('pointercancel', drop);
+    });
+
+    thing.addEventListener('dragstart', e => e.preventDefault());
+
+    // letting go after a drag shouldn't count as a click
+    thing.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopImmediatePropagation(); moved = false; } });
+  }
+
+  const cube = document.querySelector('#cube');
+  cube.addEventListener('click', () => { cube.firstElementChild.style.rotate = ++turns * 90 + 'deg'; });
+</script>
 
 </body>
 </html>

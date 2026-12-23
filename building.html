@@ -2,46 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>building — Ishaan Harish</title>
-<link rel="icon" type="image/png" href="images/favicon.png">
-<link rel="stylesheet" href="assets/site.css">
+<title>projects — Ishaan Harish</title>
+<!-- this page was folded into projects. old links still land somewhere. -->
+<meta http-equiv="refresh" content="0; url=projects.html">
+<link rel="canonical" href="https://ishaanharish.me/projects.html">
 </head>
-<body>
-
-<nav class="topnav">
-  <a href="index.html">home</a>
-  <a href="reading.html">reading log</a>
-  <a href="projects.html">projects</a>
-  <a href="timeline.html">timeline</a>
-</nav>
-
-<main>
-
-  <h1>things I'm building</h1>
-
-  <div class="entry">
-    <h2><a href="https://github.com/Ishaan3H/dynamic-island-macos" target="_blank" rel="noopener">dynamic-island-macos</a></h2>
-    <p class="meta">swift, appkit + swiftui</p>
-    <p>a right-anchored dynamic island for macos that lives in the notch. spotify
-    now-playing off the app's own broadcast rather than polling, a drag-and-drop staging
-    vault, and a folder mirrored live through fsevents so there's never a second copy of
-    the state. native, swiftpm, no xcode required.</p>
-    <p>the part worth talking about is a performance fix: the first version invalidated
-    the whole view tree on every filesystem event and decoded thumbnails at full size on
-    the main thread. rewriting the observation graph and moving decoding off the main
-    thread took median cpu under sustained churn from about 15% to about 4%.</p>
-  </div>
-
-  <div class="entry">
-    <h2><a href="https://jouleai.vercel.app" target="_blank" rel="noopener">Joule AI</a></h2>
-    <p class="meta">swift, macos menu bar &mdash; in progress</p>
-    <p>a macos menu bar app that does everything except the work: commit to tasks, and
-    reckon clears the way to start. the second run at an idea i'd prototyped on the web
-    &mdash; built properly this time, and still getting commits.</p>
-  </div>
-
-</main>
-
-</body>
+<body><a href="projects.html">it moved to projects</a></body>
 </html>

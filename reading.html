@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>reading log — Ishaan Harish</title>
+<meta name="description" content="what i am reading at the moment.">
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="stylesheet" href="assets/site.css">
 </head>
@@ -11,46 +12,49 @@
 
 <nav class="topnav">
   <a href="index.html">home</a>
-  <span class="here">reading log</span>
+  <span class="here" aria-current="page">reading log</span>
   <a href="projects.html">projects</a>
   <a href="timeline.html">timeline</a>
+  <a href="eventually.html">eventually</a>
 </nav>
 
 <main>
 
   <h1>reading log</h1>
+  <p>all three at once. it's going fine</p>
 
-  <div class="book">
-    <span class="status">currently reading</span>
-    <span class="title">The Murder of Roger Ackroyd</span>, <span class="author">agatha christie</span>
+  <div class="entry">
+    <h2>The Murder of Roger Ackroyd</h2>
+    <p>agatha christie</p>
   </div>
 
-  <div class="book">
-    <span class="status">currently reading</span>
-    <span class="title">The Almanack of Naval Ravikant</span>, <span class="author">eric jorgenson</span>
+  <div class="entry">
+    <h2>The Almanack of Naval Ravikant</h2>
+    <p>eric jorgenson</p>
   </div>
 
-  <div class="book">
-    <span class="status">currently reading</span>
-    <span class="title">Why Nations Fail</span>, <span class="author">daron acemoglu &amp; james a. robinson</span>
+  <div class="entry">
+    <h2>Why Nations Fail</h2>
+    <p>daron acemoglu &amp; james a. robinson</p>
   </div>
 
-  <div class="card">
-    <h2>suggest a book</h2>
-    <p class="sub">reading something i should know about? i read every suggestion.</p>
+  <section class="blanks">
+    <h2>Suggest a book</h2>
+    <p class="sent" id="sent">got it, thanks.</p>
 
-    <p class="sent" id="sent">thanks &mdash; got it.</p>
     <form action="https://formsubmit.co/ishaanharish3@gmail.com" method="POST">
       <input type="hidden" name="_subject" value="Book suggestion for Ishaan">
       <input type="hidden" name="_captcha" value="false">
       <input type="hidden" name="_next" value="https://ishaanharish.me/reading.html#sent">
       <input type="hidden" name="_template" value="table">
-      <div class="field"><label for="b">book</label><input id="b" type="text" name="book" required></div>
-      <div class="field"><label for="a">author</label><input id="a" type="text" name="author" required></div>
-      <div class="field"><label for="w">why? <span style="color:#b4b4b4">(optional)</span></label><input id="w" type="text" name="why"></div>
-      <button type="submit">send</button>
+
+      <div>you should read <input class="wide" type="text" name="book" aria-label="book title" placeholder="the book" required></div>
+      <div>by <input class="wide" type="text" name="author" aria-label="author" placeholder="whoever wrote it" required></div>
+      <div>because <input class="wide" type="text" name="why" aria-label="why, optional" placeholder="optional, i trust you"></div>
+
+      <button type="submit">send it</button>
     </form>
-  </div>
+  </section>
 
 </main>
 
