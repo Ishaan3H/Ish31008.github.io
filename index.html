@@ -15,7 +15,6 @@
   <a href="reading.html">reading log</a>
   <a href="projects.html">projects</a>
   <a href="timeline.html">timeline</a>
-  <a href="eventually.html">eventually</a>
 </nav>
 
 <main>
@@ -32,9 +31,11 @@
 
   <p>check out this <a href="https://github.com/Ishaan3H/dynamic-island-macos" target="_blank" rel="noopener">video of a man fight a crocodile! (totally not the link to a very fire macos product)</a></p>
 
-  <section class="blanks">
+  <div class="card">
     <h2>If you are building something cool, hit me up</h2>
-    <p class="sent" id="sent">got it, thanks.</p>
+    <p class="sub">i read everything that comes through here.</p>
+
+    <p class="sent" id="sent">thanks &mdash; got it.</p>
 
     <form action="https://formsubmit.co/ishaanharish3@gmail.com" method="POST">
       <input type="hidden" name="_subject" value="Someone is building something cool">
@@ -42,14 +43,14 @@
       <input type="hidden" name="_next" value="https://ishaanharish.me/#sent">
       <input type="hidden" name="_template" value="table">
 
-      <div>hey ishaan, i'm <input type="text" name="name" aria-label="your name" placeholder="your name" autocomplete="name" required> and i'm building</div>
-      <textarea name="idea" aria-label="what you are building" placeholder="the thing, roughly" rows="1" required></textarea>
-      <div>write back to me at <input class="wide" type="email" name="email" aria-label="your email" placeholder="email" autocomplete="email" required></div>
-      <div>my linkedin, if you're curious: <input class="wide" type="text" name="linkedin" aria-label="your linkedin, optional" placeholder="optional"></div>
+      <div class="field"><label for="name">name</label><input id="name" type="text" name="name" required></div>
+      <div class="field"><label for="email">email</label><input id="email" type="email" name="email" required></div>
+      <div class="field"><label for="linkedin">linkedin <span>(optional)</span></label><input id="linkedin" type="text" name="linkedin" placeholder="linkedin.com/in/..."></div>
+      <div class="field"><label for="idea">what are you building?</label><textarea id="idea" name="idea" required></textarea></div>
 
-      <button type="submit">send it</button>
+      <button type="submit">send</button>
     </form>
-  </section>
+  </div>
 
   <p class="last">also check out my <a href="https://x.com/IshaanHarish3" target="_blank" rel="noopener">twitter</a>-</p>
 

@@ -1,19 +1,11 @@
 /* ishaanharish.me. everything except the desk drawing is styled here. */
 
-/* EB Garamond, self-hosted, OFL licensed. Each file covers weights 400-800. */
+/* EB Garamond, self-hosted, OFL licensed. One file covers weights 400-800. */
 @font-face {
   font-family: 'EB Garamond';
   src: url('fonts/eb-garamond.woff2') format('woff2');
   font-weight: 400 800;
   font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'EB Garamond';
-  src: url('fonts/eb-garamond-italic.woff2') format('woff2');
-  font-weight: 400 800;
-  font-style: italic;
   font-display: swap;
 }
 
@@ -88,7 +80,6 @@ h2 small { font-weight: 400; margin-left: 0.35em; }
 
 .quote {
   font-size: var(--large);
-  font-style: italic;
   line-height: 1.18;
   text-wrap: balance;
 }
@@ -123,13 +114,53 @@ h2 small { font-weight: 400; margin-left: 0.35em; }
 
 .when { color: var(--soft); }
 
-/* --- fill-in-the-blank forms ------------------------------------------ */
+/* --- the box on the home page ----------------------------------------- */
+
+.card { margin-top: 3.6rem; padding: 1.8rem; border: 1px solid #dedede; }
+
+.card .sub { margin: 0.1rem 0 1.3rem; font-size: var(--small); color: var(--soft); }
+.card .sent:target { margin: 0 0 1.2rem; padding: 0.5rem 0.8rem; background: #f2f2f2; }
+
+.field { margin-bottom: 1rem; }
+.field label { display: block; margin-bottom: 0.25rem; font-size: var(--small); color: var(--soft); }
+
+.card input,
+.card textarea {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.7rem;
+  font: inherit;
+  font-size: 1.15rem;
+  color: inherit;
+  background: #fff;
+  border: 1px solid #d6d6d6;
+  border-radius: 0;
+}
+
+.card textarea { min-height: 7rem; resize: vertical; }
+.card input:focus, .card textarea:focus { outline: none; border-color: var(--ink); }
+.card ::placeholder { color: #767676; opacity: 1; }
+
+.card button {
+  margin-top: 0.4rem;
+  padding: 0.5rem 1.4rem;
+  font: inherit;
+  font-size: 1.15rem;
+  color: #fff;
+  background: var(--ink);
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.card button:hover { background: #000; }
+
+/* --- fill-in-the-blank form, on the reading log ----------------------- */
 
 .blanks { margin-top: 4.4rem; }
 .blanks form { margin-top: 0.5rem; line-height: 2.05; }
 
-.blanks input,
-.blanks textarea {
+.blanks input {
   max-width: 100%;
   padding: 0 0.15em;
   font: inherit;
@@ -145,21 +176,13 @@ h2 small { font-weight: 400; margin-left: 0.35em; }
 .blanks input { min-width: 8.5em; }
 .blanks .wide { min-width: 12em; }
 
-.blanks textarea { display: block; width: 100%; min-height: 1.6em; resize: none; }
-
-/* browsers that can't grow the box get a taller one to start with */
-@supports not (field-sizing: content) {
-  .blanks textarea { min-height: 4.6em; }
-}
-
-.blanks input:focus,
-.blanks textarea:focus {
+.blanks input:focus {
   outline: none;
   border-bottom-color: var(--ink);
   box-shadow: 0 1px 0 var(--ink);
 }
 
-.blanks ::placeholder { color: #767676; font-style: italic; opacity: 1; }
+.blanks ::placeholder { color: #767676; opacity: 1; }
 
 .blanks button {
   display: block;
@@ -178,7 +201,7 @@ h2 small { font-weight: 400; margin-left: 0.35em; }
 
 /* shown only when the url ends in #sent, which is where the forms return to */
 .sent { display: none; }
-.sent:target { display: block; margin-top: 0.4rem; font-style: italic; }
+.sent:target { display: block; margin-top: 0.4rem; }
 
 /* --- the bottom of the home page -------------------------------------- */
 
@@ -210,6 +233,7 @@ h2 small { font-weight: 400; margin-left: 0.35em; }
   .topnav { padding: 1.6rem 1rem 0; gap: 0.3rem 0.8rem; font-size: 1rem; }
   .quote + cite { margin-bottom: 2.1rem; }
   .blanks { margin-top: 3.4rem; }
+  .card { margin-top: 3rem; padding: 1.3rem; }
   .timeline li { grid-template-columns: 1fr; margin-top: 1.2rem; }
   .when { font-size: var(--small); }
 }
