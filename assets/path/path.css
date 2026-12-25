@@ -105,6 +105,7 @@ nav { display: flex; justify-content: center; gap: 0.3rem clamp(1rem, 4.6vw, 3.2
 .step > .when { grid-column: 1; align-self: start; }
 .step > :not(.when, svg) { grid-column: 3; }
 .step > svg { grid-column: 2 / 3; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.step > svg, .sky { pointer-events: none; }     /* the drawings lie over the words, so clicks go through them */
 #now { padding-bottom: 2.6rem; }
 
 .futures { position: relative; display: none; height: var(--futures); }
