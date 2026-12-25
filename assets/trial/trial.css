@@ -1,0 +1,174 @@
+/* What every version starts from: a small reset and accessible defaults.
+   Nothing in here has an opinion about how a version looks. */
+
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('../fonts/eb-garamond.woff2') format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+*, ::before, ::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { min-height: 100svh; }
+
+h1, h2, h3 { font: inherit; }
+i, em, cite, dfn, address, var { font-style: normal; }   /* no italics, anywhere */
+ul, ol { list-style: none; }
+img, svg, iframe { display: block; max-width: 100%; }
+iframe { border: 0; }
+
+a { color: inherit; }
+button, input, textarea { font: inherit; color: inherit; letter-spacing: inherit; border-radius: 0; }
+button { background: none; border: 0; cursor: pointer; text-align: inherit; }
+textarea { resize: vertical; }
+
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+.visually-hidden:not(:focus, :active) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* forms come back to the page with #sent in the address, which shows the thank you */
+.sent { display: none; scroll-margin-top: 30vh; }
+.sent:target { display: block; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* the path: white paper and one blue-black ink, used for the words and the line alike. */
+:root {
+  --ground: #fff;
+  --ink:    #17233f;
+  --soft:   #5e6880;
+  --line:   #b4bac8;
+
+  --type: 400 1.25rem/1.5 'EB Garamond', Georgia, serif;
+  --small: 1.06rem;
+  --large: clamp(1.7rem, 1.3rem + 1.5vw, 2.3rem);
+
+  /* the three columns: dates, the lane the line runs down, words */
+  --dates: 6rem;
+  --lane: 9rem;
+  --words: 34rem;
+  --futures: clamp(17rem, 47svh, 27rem);
+}
+
+@media (max-width: 52rem) {
+  :root { --type: 400 1.2rem/1.48 'EB Garamond', Georgia, serif; --dates: 0rem; --lane: 3rem; --futures: 21rem; }
+}
+
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font: var(--type);
+  font-variant-numeric: oldstyle-nums;
+  overflow-x: clip;          /* futures may leave the page */
+}
+
+main { width: min(var(--dates) + var(--lane) + var(--words), 100% - 2.5rem); margin: 0 auto; padding-bottom: 5rem; }
+nav { display: flex; justify-content: center; gap: 0.3rem clamp(1rem, 4.6vw, 3.2rem); flex-wrap: wrap; padding: 2.2rem 1.25rem 0; }
+
+/* a step is one row of the page and one stretch of the line. there are no gaps between steps,
+   only padding inside them, so the line never breaks. the longer nothing happened, the taller
+   the step: path.js sets --months. */
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--dates) var(--lane) minmax(0, 1fr);
+  padding: calc(var(--months, 0) * 1.7px) 0 1.5rem;
+  scroll-margin-top: 1.5rem;
+}
+
+.step > .when { grid-column: 1; align-self: start; }
+.step > :not(.when, svg) { grid-column: 3; }
+.step > svg { grid-column: 2 / 3; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+#now { padding-bottom: 2.6rem; }
+
+.futures { position: relative; display: none; height: var(--futures); }
+.draws .futures { display: block; }
+.futures > p { position: absolute; right: 0; top: 2.6rem; width: 13.5rem; }
+
+.rest { margin: 3.2rem 0 0 calc(var(--dates) + var(--lane)); }
+.rest > * + * { margin-top: 3.2rem; }
+
+@media (max-width: 52rem) {
+  .step { grid-template-columns: var(--lane) minmax(0, 1fr); }
+  .step > .when, .step > :not(.when, svg) { grid-column: 2; }
+  .step > svg { grid-column: 1 / 2; width: calc(var(--lane) - 0.9rem); }
+  .futures > p { position: relative; width: auto; max-width: 17rem; margin: 0 0 0 auto; top: 1.6rem; text-align: right; }
+  .rest { margin-left: 0; }
+}
+
+.small, nav, time, .when { font-size: var(--small); }
+.small, .when, .rest li span { color: var(--soft); }
+.when { line-height: calc(1.5 * 1.25rem); }
+
+h2 { font-weight: 600; line-height: 1.35; text-wrap: balance; }
+.intro > p:first-of-type { font-size: var(--large); line-height: 1.2; margin-top: -0.12em; text-wrap: pretty; }
+.intro .small { margin-top: 0.8rem; color: inherit; }
+
+a, button { text-decoration: underline 1px var(--line); text-underline-offset: 0.18em; transition: text-decoration-color 0.15s; }
+a:hover, button:hover { text-decoration-color: currentColor; }
+nav a { text-decoration-color: transparent; }
+
+/* --- the line -------------------------------------------------------------- */
+
+svg path { fill: none; stroke: var(--ink); stroke-width: 1.25; stroke-linejoin: round; stroke-linecap: round; transition: stroke-width 0.15s; }
+svg circle { fill: var(--ink); }
+.step:is(:hover, :target) > svg path { stroke-width: 2.25; }
+
+/* the further out, the less sure */
+.sky { position: absolute; max-width: none; overflow: hidden; mask-image: linear-gradient(to top, #000 40%, transparent 97%); animation: happen 1.5s cubic-bezier(0.3, 0.1, 0.3, 1) both; }
+.sky path { stroke-width: 1; opacity: 0.2; transition: opacity 0.15s; }
+.sky .alright { opacity: 1; stroke-width: 1.25; }
+@keyframes happen { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+.year { position: absolute; left: -0.3em; padding: 0.2em 0.3em; font-size: var(--small); line-height: 1; color: var(--soft); background: var(--ground); translate: 0 50%; }
+@media (max-width: 52rem) { .year { display: none; } }
+
+/* without javascript the line is a straight one */
+html:not(.draws) .past { background: linear-gradient(var(--line), var(--line)) calc(var(--dates) + var(--lane) / 2) 0 / 1px 100% no-repeat; }
+
+/* --- after the line --------------------------------------------------------- */
+
+.quote { font-size: var(--large); line-height: 1.2; text-wrap: balance; }
+.quote .small { display: inline-block; margin-top: 0.7rem; }
+.rest ul { margin: 0.8rem 0 1rem; }
+.past ul { margin-top: 0.4rem; }
+.past ul li + li { margin-top: 0.25rem; }
+
+.blanks { line-height: 1.9; }
+.blanks input:not([type='hidden']) { min-width: 8.5em; max-width: 100%; padding: 0 0.1em; line-height: 1.4; background: none; border: 0; border-bottom: 1px solid var(--line); field-sizing: content; }
+.blanks input:focus { outline: 0; border-color: var(--ink); box-shadow: 0 1px 0 var(--ink); }
+::placeholder { color: var(--soft); opacity: 1; }
+
+.card { padding: 1.6rem; border: 1px solid var(--line); }
+.card .small { margin-bottom: 1rem; }
+.card label { display: block; margin-top: 0.8rem; font-size: var(--small); color: var(--soft); }
+.card :is(input, textarea) { display: block; width: 100%; margin-top: 0.2rem; padding: 0.45rem 0.65rem; background: none; border: 1px solid var(--line); color: var(--ink); }
+.card :is(input, textarea):focus { outline: 0; border-color: var(--ink); }
+.card button { margin-top: 1.1rem; padding: 0.45rem 1.3rem; background: var(--ink); color: var(--ground); text-decoration: none; }
+.card .sent:target { margin-bottom: 0.8rem; }
+.blanks .sent:target { display: inline; }
+
+iframe { border-radius: 12px; }
+.egg { display: inline-block; margin-left: 0.6rem; opacity: 0.18; transition: opacity 0.25s; }
+.egg:is(:hover, :focus-visible) { opacity: 1; }
+
+@media print { .futures, nav, form, iframe { display: none !important; } }
