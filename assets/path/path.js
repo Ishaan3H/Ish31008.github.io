@@ -133,10 +133,8 @@ function drawPast() {
     c = points.at(-1)[1];
 
     drawing.append(svg('path', { d: trace(points) }));
-    if (first || last) {
-      const [cx, cy] = place(...points[at]);
-      drawing.append(svg('circle', { cx, cy, r: 3.5 }));
-    }
+    const [cx, cy] = place(...points[at]);
+    drawing.append(svg('circle', { cx, cy, r: 3.5 }));
     return { step, drawing, points, at, long, lane, home: home(entry), date };
   });
 }
