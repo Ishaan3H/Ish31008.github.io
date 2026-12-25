@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ishaan Harish</title>
+<meta name="description" content="i build things, and occasionally dabble in some dilly-dallying.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="preload" href="assets/fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/path/path.css">
+<link rel="stylesheet" href="assets/path/sideways.css">
+<!-- keeps room for the drawing before it exists. without javascript there is no drawing and no gap. -->
+<script>document.documentElement.classList.add('draws')</script>
+<script type="module" src="assets/path/path.js" blocking="render"></script>
+<script type="module" src="assets/path/sideways.js" blocking="render"></script>
+</head>
+<body>
+
+<nav aria-label="on this page">
+  <a href="#now">now</a>
+  <a href="#before">before</a>
+  <a href="#reading">reading log</a>
+  <a href="#hello">say hi</a>
+</nav>
+
+<main>
+<div class="line">
+
+  <!-- the four years that haven't happened yet. path.js draws them, differently every time. -->
+  <section class="futures" aria-label="the next four years, simulated">
+    <div class="caption small">
+      <p>forty futures, simulated just now. <span class="verdict">one of them looks alright</span>.
+      <button type="button" class="again">try again</button></p>
+    </div>
+  </section>
+
+  <section id="now" class="step">
+    <p class="when">now</p>
+    <div class="intro">
+      <h1 class="visually-hidden">Ishaan Harish</h1>
+      <p>hi, i'm ishaan, i like to build things and occasionally dabble in some dilly-dallying</p>
+      <p class="small">depending on the day i'm a <a href="https://projectfermat.vercel.app" target="_blank" rel="noopener">founder</a>,
+      a <a href="#calibration">researcher</a> or a <a href="#dynamic-island">builder</a>.
+      here is my <a href="desk.html" target="_blank" rel="noopener">desk</a></p>
+    </div>
+  </section>
+
+  <!-- everything that did happen, newest first. every entry is a jump in the line.
+       to add one, copy an <li> and change its date in both places. the line makes room by itself. -->
+  <ol id="before" class="past">
+
+    <li class="step" id="bugs">
+      <time class="when" datetime="2026-12">dec 2026</time>
+      <div>
+        <h2>Other people's bugs</h2>
+        <p>started fixing things in projects that aren't mine. some that got merged:</p>
+        <ul>
+          <li><a href="https://github.com/microsoft/vscode-cmake-tools/pull/5260" target="_blank" rel="noopener">microsoft's cmake tools</a>, which was putting new files in the wrong place</li>
+          <li><a href="https://github.com/koush/scrypted/pull/2307" target="_blank" rel="noopener">scrypted</a>, where talking through a security camera failed about half the time</li>
+          <li><a href="https://github.com/visjs/vis-timeline/pull/2213" target="_blank" rel="noopener">vis-timeline</a>, four times so far</li>
+          <li><a href="https://github.com/OpenWhispr/openwhispr/pull/3954" target="_blank" rel="noopener">openwhispr</a>, which now asks you to reconnect when outlook refuses the login</li>
+          <li><a href="https://github.com/search?type=pullrequests&amp;q=is%3Apr+author%3AIshaan3H+is%3Amerged+-user%3AIshaan3H" target="_blank" rel="noopener">the rest of them</a></li>
+        </ul>
+      </div>
+    </li>
+
+    <li class="step" id="climate">
+      <time class="when" datetime="2026-12">dec 2026</time>
+      <div>
+        <h2>How measurable are India's corporate climate promises?</h2>
+        <p>going through the sustainability filings of ten large emitters, sorting the climate promises that
+        come with a number and a date from the ones that are just nice sentences. results when i have some</p>
+      </div>
+    </li>
+
+    <li class="step" id="joule">
+      <time class="when" datetime="2026-09">sep 2026</time>
+      <div>
+        <h2><a href="https://jouleai.vercel.app" target="_blank" rel="noopener">Joule AI</a></h2>
+        <p>a mac menu bar app that does everything except the work. you say what you're going to do, it
+        clears the way. not out yet, but there's a waitlist</p>
+      </div>
+    </li>
+
+    <li class="step" id="calibration">
+      <time class="when" datetime="2026-08">aug 2026</time>
+      <div>
+        <h2>Multi-credit calibration via elastically stopped L&eacute;vy processes</h2>
+        <p>in english: companies go bust at random, and sometimes out of nowhere. this is about modelling
+        that for several of them at once, and tuning the model until it agrees with what the credit market
+        thinks. it runs on wiener&ndash;hopf monte carlo. at columbia's department of statistics, with
+        professor graeme s. baker and akshat bhaskar</p>
+      </div>
+    </li>
+
+    <li class="step" id="fermat">
+      <time class="when" datetime="2026-08">aug 2026</time>
+      <div>
+        <h2><a href="https://projectfermat.vercel.app" target="_blank" rel="noopener">Project Fermat</a></h2>
+        <p>olympiad maths for students in underserved schools around delhi</p>
+      </div>
+    </li>
+
+    <li class="step" id="dynamic-island">
+      <time class="when" datetime="2026-08">aug 2026</time>
+      <div>
+        <h2><a href="https://github.com/Ishaan3H/dynamic-island-macos" target="_blank" rel="noopener">dynamic-island-macos</a></h2>
+        <p>the iphone's dynamic island, but on a mac, because why not. it shows what's playing on spotify, holds
+        files you drag onto it and keeps an eye on a folder. the first version redrew everything whenever a
+        file changed. fixing that took it from about 15% cpu to about 4% when things get busy</p>
+      </div>
+    </li>
+
+    <li class="step" id="monte-carlo">
+      <time class="when" datetime="2026-08">aug 2026</time>
+      <div>
+        <h2><a href="https://github.com/Ishaan3H/monte-carlo-quant-lab" target="_blank" rel="noopener">monte-carlo-quant-lab</a></h2>
+        <p>prices options and measures risk by simulating a lot of futures and averaging them, a bit like the
+        top of this page. everything gets checked against a known answer, so it's not just vibes</p>
+      </div>
+    </li>
+
+    <li class="step" id="market">
+      <time class="when" datetime="2026-08">aug 2026</time>
+      <div>
+        <h2><a href="https://github.com/Ishaan3H/avellaneda-stoikov-sim" target="_blank" rel="noopener">avellaneda-stoikov-sim</a></h2>
+        <p>a tiny fake market with bots in it, quoting prices and trying not to get run over.
+        avellaneda&ndash;stoikov and glft, for the two people who'll recognise those</p>
+      </div>
+    </li>
+
+    <li class="step"><time class="when" datetime="2026-07">jul 2026</time> <p>started a b.sc. (hons) in mathematics at sri venkateswara college, delhi university. statistics on the side</p></li>
+    <li class="step"><time class="when" datetime="2026-04">apr 2026</time> <p>finished school. about time</p></li>
+    <li class="step"><time class="when" datetime="2025-06">jun 2025</time> <p>interned at the ministry of skill development &amp; entrepreneurship, checking whether government schemes did what they said they would</p></li>
+    <li class="step"><time class="when" datetime="2025-02">feb 2025</time> <p>spent a year at isbf with professor kritika soni, reading about financial disasters on purpose. the things nobody plans for, and how far the damage travels once one turns up</p></li>
+    <li class="step"><time class="when" datetime="2024-11">nov 2024</time> <p>came second in the country at the volatus uav challenge, celestecon</p></li>
+    <li class="step"><time class="when" datetime="2024-02">feb 2024</time> <p>joined the edunomix institute. writing about markets, and helping with financial literacy across india</p></li>
+    <li class="step"><time class="when" datetime="2023-11">nov 2023</time> <p>won the masters' union national startup weekend. 48 hours to pitch a company from scratch</p></li>
+    <li class="step"><time class="when" datetime="2023-10">oct 2023</time> <p>co-wrote &ldquo;how economics runs the world&rdquo; for arbitrage, iim rohtak's magazine. 5th out of over 200, and the only piece by high schoolers</p></li>
+    <li class="step"><time class="when" datetime="2023-09">sep 2023</time> <p>joined the econocrats, the school economics society. blame them for most of the above</p></li>
+    <li class="step"><time class="when" datetime="2019-04">apr 2019</time> <p>started at delhi public school, r.k. puram</p></li>
+  </ol>
+
+</div>
+
+  <!-- where the line starts. the rest of the page has no dates, so it has no line either. -->
+  <div class="rest">
+    <p class="small">also got into boston university's summer school at some point. top 5 of 400 applicants</p>
+
+    <p class="quote">&ldquo;life is like a sandwich, the bread always comes first&rdquo;<br>
+    <span class="small">&mdash; einstein, probably</span></p>
+
+    <section id="reading">
+      <h2>Reading log</h2>
+      <p>all three at once. it's going fine</p>
+      <ul>
+        <li>The Murder of Roger Ackroyd, <span>agatha christie</span></li>
+        <li>The Almanack of Naval Ravikant, <span>eric jorgenson</span></li>
+        <li>Why Nations Fail, <span>daron acemoglu &amp; james a. robinson</span></li>
+      </ul>
+      <form class="blanks" action="https://formsubmit.co/ishaanharish3@gmail.com" method="post">
+        <input type="hidden" name="_subject" value="Book suggestion for Ishaan">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://ishaanharish.me/sideways.html#sent-book">
+        you should read <input name="book" aria-label="book title" placeholder="the book" required>
+        by <input name="author" aria-label="author" placeholder="whoever wrote it" required>
+        because <input name="why" aria-label="why, optional" placeholder="optional">
+        <button type="submit">send it</button>
+        <span class="sent" id="sent-book" role="status">got it, thanks.</span>
+      </form>
+    </section>
+
+    <p>check out this <a href="https://github.com/Ishaan3H/dynamic-island-macos" target="_blank" rel="noopener">video of a man fight a crocodile! (totally not the link to a very fire macos product)</a></p>
+
+    <section id="hello" class="card">
+      <h2>If you are building something cool, hit me up</h2>
+      <p class="small">i read everything that comes through here.</p>
+      <p class="sent" id="sent" role="status">thanks &mdash; got it.</p>
+      <form action="https://formsubmit.co/ishaanharish3@gmail.com" method="post">
+        <input type="hidden" name="_subject" value="Someone is building something cool">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://ishaanharish.me/sideways.html#sent">
+        <label>name <input name="name" autocomplete="name" required></label>
+        <label>email <input name="email" type="email" autocomplete="email" required></label>
+        <label>linkedin (optional) <input name="linkedin" placeholder="linkedin.com/in/..."></label>
+        <label>what are you building? <textarea name="idea" rows="4" required></textarea></label>
+        <button type="submit">send</button>
+      </form>
+    </section>
+
+    <iframe loading="lazy" width="320" height="80"
+      src="https://open.spotify.com/embed/track/4UQMOPSUVJVicIQzjAcRRZ?utm_source=generator"
+      title="Champion by Kanye West on Spotify"
+      allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+
+    <p>also check out my <a href="https://x.com/IshaanHarish3" target="_blank" rel="noopener">twitter</a>-
+    <a class="egg" href="https://ishaanharish.substack.com" target="_blank" rel="noopener" aria-label="substack" title="substack"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M22.539 8.242H1.46V5.406h21.08v2.836z"/><path d="M1.46 10.812V24L12 18.11 22.54 24V10.812H1.46z"/><path d="M22.539 0H1.46v2.836h21.08V0z"/></svg></a></p>
+  </div>
+
+</main>
+</body>
+</html>

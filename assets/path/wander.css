@@ -1,0 +1,16 @@
+/* wander: the line takes the scenic route, and the words sit in its bends.
+   all of it waits for .draws, because without a line there are no bends to sit in. */
+.draws { --words: 28rem; --gap: 2.6rem; --rest: 7.5rem; }
+.draws main { width: min(44rem, 100% - 2.5rem); }
+
+.draws .step { display: block; padding: 0 0 calc(var(--rest) + var(--months, 0) * 1.7px); }
+.draws #now { padding-bottom: var(--rest); }
+.draws .step > svg { width: 100%; }
+.draws .step > :not(svg) { display: block; width: min(var(--words), 100% - 2.6rem); scroll-margin-left: var(--gap); }
+
+/* it goes round the left of these, and round the right of the others */
+.draws #now > :not(svg), .draws .past > :nth-child(even) > :not(svg) { margin-left: auto; }
+.draws .rest { margin: 0 auto; width: min(var(--words), 100%); }
+
+@media (max-width: 52rem) { .draws { --rest: 5rem; } }
+@media (max-width: 36rem) { .draws { --gap: 2rem; } }

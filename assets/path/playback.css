@@ -1,0 +1,12 @@
+/* playback: whatever is above the horizon hasn't happened yet. */
+.playing { clip-path: inset(var(--horizon) -100vw -100vw); }
+.step > :not(svg), .rest { transition: opacity 0.6s; }
+.playing .later > :not(svg), .playing ~ .rest { opacity: 0; }
+
+.offer { white-space: nowrap; }            /* or a new line can start with the comma */
+
+main { position: relative; }
+.tip { position: absolute; z-index: 1; width: 7px; height: 7px; margin: -3.5px; border-radius: 50%; background: var(--ink); }
+.date { position: absolute; z-index: 1; translate: 0 -50%; padding: 0 0.3em; margin-left: -0.3em; background: var(--ground); font-size: var(--small); color: var(--soft); white-space: nowrap; transition: translate 0.2s, left 0.3s; }
+.date.travels { translate: 0 -120%; }     /* on the way it rides above the dot, where there is no line yet */
+.stop { position: fixed; z-index: 2; right: max(1.25rem, 50% - (var(--dates) + var(--lane) + var(--words)) / 2); top: 2.2rem; padding: 0 0.3em; background: var(--ground); font-size: var(--small); }
