@@ -111,6 +111,7 @@ nav { display: flex; justify-content: center; gap: 0.3rem clamp(1rem, 4.6vw, 3.2
 .draws .futures { display: block; }
 .caption { position: absolute; right: 0; top: 2.6rem; width: 13.5rem; }
 .caption > * + * { margin-top: 0.7rem; }
+.caption p { text-wrap: wrap; }                  /* it breaks between sentences by itself here */
 
 .rest { margin: 3.2rem 0 0 calc(var(--dates) + var(--lane)); }
 .rest > * + * { margin-top: 3.2rem; }
